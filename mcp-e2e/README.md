@@ -139,3 +139,25 @@ config unchanged, that Fiteo has the distinct server identity fiteo-backend,
 and that task-scoped configuration is supported by the exact installed
 OpenCode version. Any runtime fixes belong in a separate PR; this harness PR
 does not modify globalskills or Manul runtime code.
+
+### Todo Local MCP integration: verified
+
+**Verification result:** ✅ PASS
+
+The Manul ↔ Todo Local integration was verified against the isolated
+Todo Desktop MCP endpoint at `http://127.0.0.1:8765/mcp`.
+
+1. Endpoint reachable, unauthenticated initialize succeeded (HTTP 200).
+2. Protocol version 2025-06-18 negotiated.
+3. Session established with tools discovery.
+4. All expected tools available: `ping`, `list_tasks`, `list_scheduled_tasks`,
+   `get_task`, `create_task`, `create_tasks`, `create_task_tree`,
+   `update_task`, `mark_tasks_done`, `mark_tasks_to_do`, `reorder_tasks`,
+   `schedule_tasks`, `copy_task`, `remove_task`, `leave_shared_task`,
+   `list_shareable_users`.
+5. Todo item **manul-e2e-verification-complete** (Task ID 3) exists in done state
+   (`isToDo: false`) with priority -3, created 2026-12-12T18:38:21Z; existence
+   and done status re-confirmed in the latest verification run.
+6. Sharing not supported in local-storage/mock mode (Fiteo-specific feature).
+
+Offline harness suite: 27 tests passed.
